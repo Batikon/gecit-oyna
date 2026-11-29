@@ -1,10 +1,10 @@
 {
   "loaderUrl": "Build/aedc93d45ce508037db7d92a8751de9d.loader.js",
-  "dataUrl": "Build/007acbb87171ace82c757ef686e2c5a5.data.unityweb",
+  "dataUrl": "Build/b14da68512b0fe99cdcbb2a8af7c2fd0.data.unityweb",
   "frameworkUrl": "Build/7418c470c276731043c80bd97485401c.framework.js.unityweb",
-  "codeUrl": "Build/111de274f6936291a02905cba0595d78.wasm.unityweb",
+  "codeUrl": "Build/86d4a3a6576b437ccdd54b9f9ac2fed2.wasm.unityweb",
   "companyName": "DefaultCompany",
   "productName": "Deneme",
-  "productVersion": "0.4.0-alpha.14",
+  "productVersion": "0.4.0-alpha.14.1",
   "streamingAssetsUrl": "StreamingAssets"
 }
