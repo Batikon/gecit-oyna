@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#151c1b">
-  <meta name="description" content="Geçit’te dört silah arkadaşını seç. Merkez Sancak, İki Sancak veya 3 Noktalı Fetih modunda üç koridor için savaş.">
-  <title>Geçit · Bayrak Savaşı</title>
+  <meta name="theme-color" content="#071c20">
+  <meta name="description" content="Taş Geçit’te dört yol arkadaşını seç. Karaağaç Beyliği’nin dokuz savaşlık seferine katıl.">
+  <title>Geçit · Beşli Yasası</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="gecit.css?v=76659e091ecda4d7">
-  <script defer src="gecit.js?v=640253190bb6d9fb"></script>
+  <link rel="stylesheet" href="gecit.css?v=f9ac2a6bd036ac30">
+  <script defer src="gecit.js?v=3be7d08c9e5a5f61"></script>
 </head>
 <body>
   <main id="game" aria-label="Geçit">
@@ -18,8 +18,15 @@
     <p class="rotate-play" id="rotate-play" hidden>Geniş görüş için telefonu yana çevir.</p>
     <section class="cover" id="cover" aria-labelledby="title">
       <div class="intro">
-        <div class="title-line"><h1 id="title">Geçit</h1><span class="version">v0.4.0-alpha.14.2</span></div>
-        <p class="objective">5’e 5 sancak mücadelesi</p>
+        <p class="house">
+          <svg width="28" height="36" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+            <path d="M2 1H26V24L14 34L2 24Z" stroke="currentColor"/>
+            <path d="M14 6V28M6 16L14 22L22 16M7 11L14 16L21 11M9 6L14 10L19 6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          KARAAĞAÇ BEYLİĞİ
+        </p>
+        <h1 id="title">GEÇİT</h1>
+        <p class="objective">BEŞLİ YASASI</p>
         <button type="button" id="start">Oyuna gir</button>
         <div id="download" hidden>
           <progress id="progress" max="100" value="0" aria-label="Oyun yükleniyor"></progress>
@@ -32,6 +39,7 @@
         <p class="rotate-intro">Sahayı geniş görmek için telefonu yana çevir.</p>
         <noscript>Oyunu açmak için tarayıcında JavaScript’i etkinleştir.</noscript>
       </div>
+      <small class="version">BETA 1 <span>v0.4.0-beta.1</span></small>
     </section>
   </main>
 </body>

@@ -1,5 +1,70 @@
 "use strict";
 
+// Pages deploys this file both as the entry script and as its scoped worker.
+// No install-time precache. Only a running player can promote a new snapshot.
+if (typeof document === "undefined") {
+  const base = self.registration.scope;
+  const url = file => new URL(file, base).href;
+  const cacheName = "gecit:offline:" + base;
+  const buildPath = /^Build\/[a-zA-Z0-9._-]+$/;
+  self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+
+  self.addEventListener("fetch", event => {
+    const req = event.request;
+    if (req.method !== "GET" || !req.url.startsWith(base)) return;
+    const path = req.url.slice(base.length).split("?")[0];
+    const page = req.mode === "navigate" && (path === "" || path === "index.html");
+    if (!page && !buildPath.test(path) &&
+        !["gecit.css", "gecit.js", "kale.jpg", "gecit-build.json"].includes(path)) return;
+    // A successful online request, including an intentional rollback, wins.
+    event.respondWith(fetch(req, page ? { cache: "no-cache" } : {}).catch(async error => {
+      const cached = await caches.match(page ? url("index.html") : req, { cacheName });
+      if (!cached) throw error;
+      return cached;
+    }));
+  });
+
+  async function remember(build, script, style) {
+    if (!/^gecit\.js\?v=[a-f0-9]{16}$/.test(script) ||
+        !/^gecit\.css\?v=[a-f0-9]{16}$/.test(style)) return;
+    const cache = await caches.open(cacheName);
+    const old = await cache.match(url("gecit-build.json"));
+    if (old && JSON.stringify(await old.json()) === build &&
+        await cache.match(url(script)) && await cache.match(url(style))) return;
+    const live = await fetch(url("gecit-build.json"), { cache: "no-cache" });
+    if (!live.ok) return;
+    const manifest = await live.json();
+    if (JSON.stringify(manifest) !== build) return;
+    const files = Object.values(manifest).filter(value => buildPath.test(value));
+    if (files.length < 4) return;
+    const requests = ["index.html", "gecit-build.json", "kale.jpg", script, style, ...files]
+      .map(path => new Request(url(path), { cache: buildPath.test(path) ? "force-cache" : "no-cache" }));
+    // Cache.addAll commits as a batch. An interruption leaves the last good build intact.
+    await cache.addAll(requests);
+    const keep = new Set(requests.map(req => req.url));
+    for (const req of await cache.keys()) if (!keep.has(req.url)) await cache.delete(req);
+  }
+
+  self.addEventListener("message", event => {
+    if (!event.source?.url?.startsWith(base) || event.data?.type !== "gecit-ready") return;
+    const { build, script, style } = event.data;
+    event.waitUntil(remember(build, script, style).catch(() => {}));
+  });
+} else {
+const script = document.currentScript.getAttribute("src");
+const style = document.querySelector('link[rel="stylesheet"]').getAttribute("href");
+
+async function rememberGame(build) {
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
+  try {
+    await navigator.serviceWorker.register(script, { updateViaCache: "none" });
+    const registration = await navigator.serviceWorker.ready;
+    registration.active?.postMessage({ type: "gecit-ready", build, script, style });
+  } catch {
+    // Storage may be disabled in private mode. Keep the online game playable.
+  }
+}
+
 function syncVisibleWidth() {
   const width = window.visualViewport?.width || window.innerWidth;
   document.documentElement.style.setProperty("--gecit-visible-width", width + "px");
@@ -81,7 +146,8 @@ async function launch() {
   try {
     const response = await fetch("gecit-build.json", { cache: "no-cache" });
     if (!response.ok) throw new Error("Build bilgisi okunamadı.");
-    const { loaderUrl, ...config } = await response.json();
+    const manifest = await response.json();
+    const { loaderUrl, ...config } = manifest;
     if (!loaderUrl || !config.dataUrl || !config.frameworkUrl || !config.codeUrl) {
       throw new Error("Build dosyalarının adresleri eksik.");
     }
@@ -111,6 +177,7 @@ async function launch() {
     });
     if (state !== "loading") return;
     state = "playing";
+    rememberGame(JSON.stringify(manifest));
     cover.hidden = true;
     updateRotateHint();
     canvas.focus({ preventScroll: true });
@@ -122,8 +189,10 @@ async function launch() {
   }
 }
 
+window.launch = launch;
 start.addEventListener("click", launch);
 narrowPortrait.addEventListener("change", updateRotateHint);
 canvas.addEventListener("webglcontextlost", () => {
   showFailure("Tarayıcı 3B görüntüyü durdurdu. Oyun alanını yeniden açmak için tekrar dene.");
 });
+}
