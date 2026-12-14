@@ -2,7 +2,7 @@
   color-scheme: dark;
   font-family: "Segoe UI", Roboto, system-ui, sans-serif;
   color: #fff7e6;
-  background: #071c20;
+  background: #101821;
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@ body { overscroll-behavior: none; }
   height: 100%;
   height: 100dvh;
   isolation: isolate;
-  background: #071c20;
+  background: #101821;
 }
 #game:fullscreen { width: var(--gecit-visible-width, 100vw); height: 100vh; height: 100dvh; }
 .field, #unity-canvas { max-width: var(--gecit-visible-width, 100%); }
@@ -30,7 +30,7 @@ body { overscroll-behavior: none; }
   display: block;
   width: 100%;
   height: 100%;
-  background: #071c20;
+  background: #101821;
   touch-action: none;
   outline: none;
   user-select: none;
@@ -96,8 +96,8 @@ h1 {
   padding: .8rem 1.4rem;
   border: 1px solid #ffdda1;
   border-radius: 1px;
-  background: linear-gradient(115deg, #f2ce8b, #ce8647);
-  color: #0b2529;
+  background: linear-gradient(115deg, #ffe1a3, #db995f);
+  color: #1f2027;
   box-shadow: 0 4px 16px #03151896, inset 0 0 0 3px #69392440;
   font-family: inherit;
   font-size: 1rem;
@@ -158,7 +158,7 @@ progress::-moz-progress-bar { background: #e9b16e; }
 @media (orientation: portrait) and (max-width: 900px) {
   .cover {
     background:
-      linear-gradient(0deg, #071c20 0%, rgb(7 28 32 / 86%) 29%, transparent 80%),
+      linear-gradient(0deg, #101821 0%, rgb(7 28 32 / 86%) 29%, transparent 80%),
       url("kale.jpg") 86% center / cover no-repeat;
   }
   .intro { margin: auto 0 0; padding-bottom: max(4rem, env(safe-area-inset-bottom)); }
