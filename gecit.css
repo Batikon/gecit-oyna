@@ -120,16 +120,18 @@ h1 {
 .notice:empty, .rotate-intro { display: none; }
 .rotate-play {
   position: absolute;
-  top: 33%;
+  top: max(env(safe-area-inset-top), 18%);
   left: 50%;
-  width: max-content;
-  max-width: 88%;
-  padding: .6rem .85rem;
-  margin: 0;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
   transform: translateX(-50%);
-  background: rgb(7 28 32 / 90%);
-  color: #fff1d3;
-  font-size: .9rem;
+  background: rgb(13 27 33 / 93%);
+  border-radius: 50%;
+  border: 1px solid #c38b52;
+  box-shadow: inset 0 0 0 3px #111c23, inset 0 0 0 4px #6d5042;
+  color: #f4c980;
   pointer-events: none;
 }
 #alternatives { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
